@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import Button from "../common/Button";
 import TextInput from "../common/TextInput";
 import { useState } from "react";
@@ -8,6 +8,7 @@ function Signup() {
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [rePassword, setRePassword] = useState("");
+  const navigate = useNavigate();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -15,6 +16,7 @@ function Signup() {
     console.log("Email:", phone);
     console.log("Password:", password);
     console.log("Password:", rePassword);
+    navigate("/chat");
   };
   return (
     <div className="login-container flex flex-col justify-center items-center h-[90vh]">

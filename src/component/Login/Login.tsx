@@ -1,16 +1,18 @@
 import React, { useState } from "react";
 import TextInput from "../common/TextInput";
 import Button from "../common/Button";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     console.log("Email:", email);
     console.log("Password:", password);
+    navigate("/chat");
   };
 
   return (

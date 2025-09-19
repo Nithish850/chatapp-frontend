@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { addMessage } from "../store/slices/mesasgeSlice";
+import { addMessage } from "../../store/slices/mesasgeSlice";
 import { io } from "socket.io-client";
 
-const socket = io("http://localhost:4000");
+const socket = io("http://192.168.6.101:4000");
 
 function ChatBase() {
   const message = useSelector((state) => state.message.message);
@@ -12,9 +12,11 @@ function ChatBase() {
     user: 0,
     message: "",
   });
+  const chatBox = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    socket.on("message", (msg) => {
+    socket.emit("joinRoom");
+    const handleMessage = (msg) => {
       console.log(msg);
       dispatch(
         addMessage({
@@ -22,14 +24,24 @@ function ChatBase() {
           message: msg,
         })
       );
-    });
+    };
+
+    socket.on("message", handleMessage);
+
+    return () => {
+      socket.off("message", handleMessage);
+    };
   }, []);
+
+  useEffect(() => {
+    chatBox.current?.scrollIntoView({ behavior: "smooth" });
+  }, [message]);
 
   const sendMesage = () => {
     dispatch(addMessage(messageInput));
 
     socket.emit("message", messageInput.message);
-
+    socket;
     setMessageInput({
       user: 0,
       message: "",
@@ -59,6 +71,7 @@ function ChatBase() {
               </div>
             );
           })}
+          <div ref={chatBox} />
         </div>
         <div className=" flex items-center bg-neutral-600 mx-20 px-10 py-2 rounded-2xl">
           <input
